@@ -23,8 +23,9 @@ No instala nada. Muestra ✅/❌ por herramienta, el modo recomendado y los coma
 | Chrome | "HyperFrames lo usa para dibujar los fotogramas y para revisar que nada se pise." |
 | HyperFrames | "Lo creó HeyGen y es gratis y de código abierto. No necesitas cuenta de HeyGen." (se descarga solo con `npx`) |
 
-## 3. Instalar (con permiso, uno por uno)
-- Pregunta antes de cada instalación y muestra el comando exacto.
+## 3. Instalar (un solo permiso, luego uno por uno)
+- Si lo ejecuta un agente en segundo plano, **no instala nada**: devuelve al director la lista de lo que falta.
+- Pide **un solo permiso** con la lista corta: «Para editar tus videos necesito instalar 3 programas gratis y oficiales: ffmpeg (corta y une el video), Node.js (arma el video) y Whisper (escribe lo que dices). ¿Te parece?». Con el sí, instala uno por uno diciendo cuál va y cuánto falta.
 - **Windows** (`winget`): `winget install --id Gyan.FFmpeg -e` · `winget install OpenJS.NodeJS.LTS` · `winget install Python.Python.3.11` · `winget install Google.Chrome` · `pip install openai-whisper`
 - **Mac** (`brew`): `brew install ffmpeg node python@3.11` · `brew install --cask google-chrome` · `pip3 install openai-whisper`. Si no tiene Homebrew, **no ejecutes tú el instalador**: dale la instrucción oficial de brew.sh para que la pegue en la Terminal.
 - Usa solo instaladores oficiales. Nada de descargas de sitios desconocidos.

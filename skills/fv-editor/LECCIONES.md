@@ -10,7 +10,7 @@ Salen de videos reales editados con la Fábrica. Agrega las nuevas al final, con
 - "Gratis" solo si es cierto de punta a punta. Si una herramienta tiene costo o límites (planes de pago, cuotas gratuitas), decirlo en la guía y no prometer "100 % gratis" en el video.
 
 ## Pausas y final
-- **Quitar pausas** (`quitar_silencios.py --min 0.3 --margen 0.08`) ahorra ≈ 10 % y da ritmo. Hay que **transcribir el video ya cortado** (los tiempos cambian) y poner `"cola": 0` en `montaje.json`: `montar.py` agrega 1,3 s congelados por defecto.
+- **Quitar pausas** (desde la 1.4 son los valores por defecto de `quitar_silencios.py`: `--min 0.3 --margen 0.08`) ahorra ≈ 10 % y da ritmo. Hay que **transcribir el video ya cortado** (los tiempos cambian). Desde la 1.4, `montar.py` usa `"cola": 0` por defecto.
 - **El video termina cuando termina la voz.** Nada de segundos congelados al final: el llamado a la acción entra sobre la franja inferior en las últimas palabras, aunque sean ~2 s.
 - Cada corte se disimula alternando el acercamiento de la cámara (1.0 / 1.1).
 - `montar.py` guarda la salida relativa a la carpeta del `montaje.json` (queda en `trabajo/assets/`): moverla a `assets/`.
@@ -45,7 +45,7 @@ Salen de videos reales editados con la Fábrica. Agrega las nuevas al final, con
 - Mirar fotogramas del **video ya renderizado** (no solo de la vista previa) para confirmar sincronía de las palabras corregidas.
 - Entregar: MP4 final, versión ligera 720p, carpeta abierta, y la lista de lo que no se pudo verificar (el audio a oído).
 
-## Cortes precisos (tutorial API de WhatsApp, 12-nov-2026)
+## Cortes precisos en videos largos (12-nov-2026)
 - **Los tiempos por palabra de Whisper pueden desfasarse ≥ 0,5 s** en videos largos con pausas (se comió "cómo conectar" al inicio). Para recortar un video largo: segmentar la voz por **energía** (ventanas de 20 ms, umbral ≈ 250, huecos < 0,25 s se unen) y transcribir **cada frase por separado** (`trabajo/chunks_txt.json`); cortar en los silencios con margen −0,06 s al inicio y +0,14 s al final (+0,2 si termina en "s" suave). Los cortes dentro de una frase se ajustan al mínimo de energía cerca de la palabra.
 - Verificar el montaje final transcribiendo `voz_limpia.wav` con `small`: si empieza con una palabra rara, hay un recorte tarde.
 - `construir_pantalla_cara.py` **sobrescribe `words.json`**: guarda la transcripción fuente en otro archivo (`words_fuente.json`).
@@ -53,16 +53,16 @@ Salen de videos reales editados con la Fábrica. Agrega las nuevas al final, con
 - Difuminar datos (número, nombres de cuentas) con `boxblur` + `overlay enable=between(t,…)` **antes** de la ventana; revisar fotogramas porque la página se desplaza.
 - Cada frase que repite palabras ("tu número, tu número telefónico") se resuelve con cortes duros entre frases, no editando el texto.
 
-## Guion con sentido (clip Search Console, 14-nov-2026)
+## Guion con sentido (14-nov-2026)
 - **Empieza siempre por la frase de apertura completa** y conserva sus conectores ("Porque ahora…", "Ahora tú…", "¿Por qué?"). Un recorte hecho de frases sueltas "no se entiende nada".
 - Presenta la propuesta como **guion corrido legible** (lo que se oirá) más la tabla; el guion debe tener gancho, desarrollo y cierre propio.
 - Quita repeticiones y relleno, pero prioriza la hilación sobre llegar justo a 60 s (se acelera 1.12x como mucho y se avisa la duración).
-- Recorte dentro de una frase: se vale dejar "Esto es" + "carnecita pura" saltando "carne,"; "no vas a inventar contenido" sin el "que tú" previo, cuando Hugo lo pide (contundente).
-- Lo que Hugo dice como pregunta pero es afirmación ("cómo me están encontrando…") se subtitula **sin ¿ ?**.
+- Recorte dentro de una frase: se vale dejar "Esto es" + "carnecita pura" saltando "carne,"; "no vas a inventar contenido" sin el "que tú" previo, si el alumno lo pide (suena más contundente).
+- Lo que el alumno dice como pregunta pero es afirmación ("cómo me están encontrando…") se subtitula **sin ¿ ?**.
 - Cada ejemplo de la pantalla necesita **animación propia**, no solo verse: tarjeta "busquedas" (consultas que aparecen como barra de Google tecleada) + anillos sobre las filas reales.
-- Tipos nuevos de tarjeta en el motor: `contraste` (ANTES tachado → AHORA ✓), `conceptos` (icono + término + qué significa, con tiempos `at`), `busquedas`; `pasos` acepta tiempos absolutos `at`. Iconos nuevos: search, eye, click.
-- Datos de terceros en pantalla (dominios de otros clientes en la lista de propiedades): difuminar con `blur.json` por ventanas de tiempo; la pantalla de Hugo cambia de zoom sola, mirar fotogramas antes de poner anillos.
+- Tarjetas como ANTES tachado → AHORA ✓, conceptos con icono o una barra de búsqueda tecleada **no vienen en este motor**: si el video las necesita, se hacen a medida en HyperFrames y se avisa al alumno que toma más tiempo.
+- Datos de terceros en pantalla (correos, cuentas o dominios de otros clientes): difuminarlos con ffmpeg (`boxblur` + `overlay enable=between(t,…)`) por ventanas de tiempo; si la pantalla cambia de zoom sola, mirar fotogramas antes de poner anillos.
 
-## Título fijo arriba (clip Search Console, 14-nov-2026)
+## Título fijo arriba (14-nov-2026)
 - Va fijo todo el video en y 158–280 (encima de la pantalla, sin tocarla): **máx. 2 líneas, con 12 px entre ellas y ≥ 20 px hasta la ventana**. Tres líneas o pastilla + dos líneas se ve "muy junto".
-- Es la **idea central en afirmación con signos de exclamación**, con las palabras de Hugo: "¡GOOGLE SEARCH CONSOLE / AHORA ES PARA REDES SOCIALES!". Línea 1 blanca grande, línea 2 amarilla. Plan: `"titulo": {"l1","l2","y","alto","t"}`.
+- Es la **idea central en afirmación con signos de exclamación**, con las palabras del alumno (ej.: "¡ESTA HERRAMIENTA / AHORA ES GRATIS!"). Línea 1 blanca grande, línea 2 en el color de acento. En este motor el título fijo se logra con `gancho` largo o a medida; avísalo.

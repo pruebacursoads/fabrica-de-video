@@ -31,7 +31,7 @@ Parte de `ejemplos/plan_ejemplo.json`. Campos:
 - `claves`: palabras que se resaltan en los subtítulos · `zoom_max` (máx. 1.2) · `zooms_auto` (true) o lista `zooms:[{t, escala}]`
 - `gancho`: `{tag, fin, lineas:[{t, tam}]}`
 - `capitulos` (opcional): `[{t, badge:"1", texto:"…"}]` con barra de progreso
-- `cierre`: `{t, y, texto?, sub?, handle?}`. Ponlo bajo la cara (ej. `y: 1390`), sobre `y < 1540`.
+- `cierre`: `{t, y, texto?, sub?, handle?}`. Ponlo bajo la cara (ej. `y: 1390`), sobre `y < 1540`. Entra sobre las últimas palabras: el video termina con la voz (sin segundos congelados), salvo que no haya cierre hablado.
 - `eventos`: lista con `tipo` (`tarjeta` `dato` `sello` `lista` `titular` `etiqueta` `nombre`), `t` (segundo), `dur`, `pos` (`arriba|medio|abajo`), y según tipo:
   - tarjeta: `icono`, `titulo`, `sub`, `entrada` (`derecha`)
   - dato: `valor`, `etiqueta`, `color`
@@ -66,7 +66,7 @@ python "<SKILLS>/fv-editor/scripts/construir_pantalla_cara.py" --proyecto Reels/
 3. **Mide antes de anillar.** La pantalla se desplaza: extrae fotogramas cada 2 s (`fps=0.5,tile`) y anota en qué intervalos el contenido está quieto; ubica anillos y zooms solo en esos intervalos.
 4. Misma revisión de `fv-calidad`. Lee `LECCIONES.md` antes de empezar.
 
-## Video de avatar armado con varias tomas (v1.2)
+## Video de avatar armado con varias tomas (v1.3)
 Cuando el material son **5-6 tomas generadas** (avatar y tomas de detalle) del mismo lugar:
 1. **Orden por el guion, no por el nombre del archivo**; une con cortes secos, cada 1,5-3 s de plano visible. La voz del avatar sigue por encima de las tomas de detalle (corte tipo J/L): el avatar habla mientras se ve el producto.
 2. **Recorta 0,3-0,5 s** al inicio de cada toma (la voz arranca con la primera sílaba) y la cola muda al final.
@@ -80,5 +80,5 @@ Cuando el material son **5-6 tomas generadas** (avatar y tomas de detalle) del m
 Cada nota ("en 0:12 el texto tapa") se traduce en un cambio de `plan.json` o de `estilo.json`; reconstruye solo eso. Si pide algo que el motor no hace (otro tipo de gráfico, otra composición), dilo claro y ofrece la alternativa más cercana.
 
 ## Límites que debes decir
-- El motor está hecho para video con **una persona a pantalla completa** (1080×1920). Tutoriales con pantalla + cámara pequeña o capturas de pantalla animadas requieren trabajo a medida.
+- Hay dos composiciones: **persona a pantalla completa** (`construir.py`) y **pantalla arriba + tú abajo** (`construir_pantalla_cara.py`). Otras (cámara pequeña en una esquina, varias personas, horizontal) requieren trabajo a medida: dilo antes de prometerlas.
 - Los zooms nunca pasan de 1.2.

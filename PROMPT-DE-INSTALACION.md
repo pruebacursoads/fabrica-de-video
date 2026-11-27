@@ -24,7 +24,7 @@ Continúa la instalación de la Fábrica de Video. Vuelve a auditar mi computado
 
 ## Prompt 3: empezar a crear
 
-Abre la herramienta dentro de una carpeta `Reels con Claude` (en Documentos) y escribe:
+Abre la herramienta dentro de una carpeta `Reels con Claude` (en Documentos) y escribe la frase de abajo. El director te hará 3 preguntas sobre tu negocio y te guiará hasta tu primer reel, un paso a la vez:
 
 ```
 Quiero empezar con la Fábrica de Video

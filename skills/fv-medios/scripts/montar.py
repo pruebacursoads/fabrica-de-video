@@ -7,7 +7,7 @@
      "encuadre": "cubrir" | "contener-difuminado",        # cubrir recorta; contener-difuminado pone el clip entero sobre un fondo desenfocado
      "audio": {"fuente": "clips" | "ruta/a/voz.wav" | null, "normalizar": true},
      "xfade": 0.0,                                         # segundos de fundido entre clips (0 = corte directo)
-     "cola": 1.3,                                          # segundos que se congela el último fotograma (espacio para el cierre)
+     "cola": 0,                                            # segundos que se congela el último fotograma (0 = el video termina con la voz; ~3 solo si no hay cierre hablado)
      "segmentos": [ {"archivo": "tomas/a.mp4", "ini": 0, "fin": 5.2}, {"archivo": "tomas/b.mp4", "ini": 1, "fin": 4} ]
    }
    Rutas relativas = relativas a la carpeta del JSON. Con voz separada, el video se alarga/recorta para durar lo que la voz + la cola."""
@@ -44,7 +44,7 @@ def main():
     cfg = json.load(open(ruta, encoding="utf-8"))
     P = lambda p: p if os.path.isabs(p) else os.path.join(base, p)
     cfg.setdefault("ancho", 1080); cfg.setdefault("alto", 1920); cfg.setdefault("fps", 30); cfg.setdefault("encuadre", "cubrir")
-    cfg.setdefault("xfade", 0.0); cfg.setdefault("cola", 1.3)
+    cfg.setdefault("xfade", 0.0); cfg.setdefault("cola", 0.0)
     au = cfg.get("audio") or {"fuente": None}
     fuente = au.get("fuente"); usa_clips = fuente == "clips"; voz = P(fuente) if fuente and fuente != "clips" else None
     salida = P(cfg.get("salida", "assets/base.mp4")); os.makedirs(os.path.dirname(salida), exist_ok=True)

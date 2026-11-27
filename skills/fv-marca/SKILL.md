@@ -7,9 +7,19 @@ description: Entrevista de marca para el emprendedor. Define de forma conversada
 
 `<SKILLS>` = `%USERPROFILE%\.claude\skills` (Windows) o `~/.claude/skills` (Mac/Linux). El resultado es `Mi estilo/estilo.json`, que lee el motor de edición.
 
-Si ya existe `Mi negocio/adn-de-marca.md` (por ejemplo, de la Fábrica de Marketing con IA), léelo primero: toma de ahí logo, colores, tipografías y frases, y pregunta solo lo propio del video (subtítulos, música, cierre). Nunca uses la identidad de otra marca.
+Lee primero `Mi negocio/ficha.md` (la arma el director) y, si existe, `Mi negocio/adn-de-marca.md` (Fábrica de Marketing con IA): toma de ahí nombre, tono, llamado a la acción, logo, colores y tipografías, y pregunta solo lo que falte. Nunca uses la identidad de otra marca.
 
-## Cómo conversar
+## Marca exprés (misión 1 · primer reel)
+Para que el primer video salga pronto. **Solo 2 preguntas**, una por mensaje:
+1. «¿Qué nombre o usuario quieres que aparezca en pantalla?»
+2. «¿Tienes un color de marca o tu logo? Si me pasas el logo, saco los colores de ahí.»
+
+Todo lo demás lo decides tú según la ficha: estilo base (`calido` para comida, belleza, familia y fe · `oscuro-pro` para tecnología, autos y servicios · `minimal-claro` para moda, inmobiliaria y salud), una tipografía de la lista que encaje con el tono, música `calma` baja, subtítulos de impacto en mayúsculas y el llamado a la acción de su ficha. Crea el estilo con `crear_estilo.py`, **no le muestres el archivo** y dile en una línea: «Usé tu nombre y tu color; tu marca completa la armamos después del primer video.» Si el contraste sale débil, corrígelo tú.
+
+## Entrevista completa (misión 2)
+Después del primer reel, o cuando el alumno quiera cambiar su estilo.
+
+### Cómo conversar
 Usa preguntas con opciones (máximo 4 por tanda, tu recomendación primero). No preguntes lo que ya sabes. Habla simple: nada de "tokens" ni "paleta cromática".
 
 **Tanda 1 · Quién es**
@@ -22,7 +32,7 @@ Usa preguntas con opciones (máximo 4 por tanda, tu recomendación primero). No 
 5. **Referencias**: "Pásame 2 o 3 videos o capturas de cuentas que te gusten cómo se ven." Pídelos como archivos en `Mi estilo/referencias/`. No intentes descargar videos de redes: pide archivos o capturas.
 6. Estilo de partida (muéstralos con una frase cada uno): `oscuro-pro` (fondo oscuro, moderno) · `calido` (tonos cálidos, redondeado) · `minimal-claro` (limpio, fondo claro) · `metodo-el-marketero` (amarillo y violeta, mayúsculas).
 7. Colores: ¿tienes colores de marca? (códigos o "el naranja de mi logo"). Si no, propón desde las referencias.
-8. Tipografía: ofrece 2-3 de la lista según el tono (Montserrat, Poppins, Inter, Outfit, Nunito, Playfair Display, Oswald, League Gothic, Archivo Black, EB Garamond, Lato, Roboto, Open Sans). **Solo esas**: vienen incluidas; una fuente de afuera exige agregar su archivo.
+8. Tipografía: ofrece 2-3 de la lista según el tono (Montserrat, Poppins, Inter, Outfit, Nunito, Playfair Display, Oswald, League Gothic, Archivo Black, EB Garamond, Lato, Roboto, Open Sans). **Solo esas**: el motor ya sabe cargarlas (se descargan solas la primera vez, con internet); una fuente de afuera exige agregar su archivo.
 
 **Tanda 3 · Cómo cierra**
 9. Llamado a la acción al final (ej. "ESCRÍBEME", "ÚNETE EN MI PERFIL") y una línea de apoyo.

@@ -2,7 +2,7 @@
 name: omni-flash-prompts
 description: >
   Etapa 1 (gratis) de la Fábrica de Video: crea los prompts para generar clips con
-  Gemini Omni Flash 1.2 (y 1.1) en Google Flow para cualquier nicho de emprendedor
+  Gemini Omni Flash 1.2 en Google Flow para cualquier nicho de emprendedor
   (comida, moda, autos, servicios, salud y belleza, inmobiliaria, cursos y mentorías,
   tiendas, eventos, creadores). Avatar propio con @me y voz propia, plan de 5-6 tomas,
   escena desde fotos reales, guion medido por segundos, edición de videos existentes
@@ -19,19 +19,19 @@ Antes de escribir prompts lee, en este orden:
 1. [`references/multi-toma-y-realismo.md`](references/multi-toma-y-realismo.md): manda sobre todo lo demás.
 2. [`references/plantillas-por-nicho.md`](references/plantillas-por-nicho.md): solo la sección del nicho del alumno.
 
-Si existe `Mi estilo/estilo.json` (de `fv-marca`) o `Mi negocio/adn-de-marca.md`, léelos y no repitas preguntas que ya responden. Nunca uses la marca, el local ni los datos de otro negocio.
+Si existen `Mi negocio/ficha.md` (la arma el director), `Mi estilo/estilo.json` o `Mi negocio/adn-de-marca.md`, léelos y no repitas preguntas que ya responden. Nunca uses la marca, el local ni los datos de otro negocio.
 
 ## Lo que ya está comprobado (no lo discutas)
 - **Omni Flash vive en Google Flow** (https://labs.google/flow) y genera **rostro y voz juntos**: no hace falta ElevenLabs para la voz ni HeyGen para el avatar.
-- **50 créditos gratis por día.** Con **Omni Flash 1.1** salen unos **4 videos al día**; con **Omni Flash 1.2**, casi **2 al día**.
+- **50 créditos gratis por día** (a noviembre de 2026; Google puede cambiarlo). Con **Omni Flash 1.2** salen casi **2 videos al día**. Dilo así, sin prometer más.
 - **1.2:** clips de 3 a 15 s (sin plan de Google AI, de 3 a 10 s), más consistencia de rostro y ropa, mejor sincronía labial, varios hablantes, referencias de personaje, producto y estilo.
-- **1.1:** clips de 4, 6, 8 o 10 s. **Se retira de Flow el 5 de diciembre de 2026**; desde ahí todo es 1.2.
+- **1.1 se retira de Flow el 5 de diciembre de 2026.** Usa siempre **1.2**. Si el alumno todavía ve 1.1 antes de esa fecha y quiere más cantidad, puede usarla (unos 4 videos al día, clips de 4 a 10 s), pero los prompts y el plan son los de 1.2.
 - El avatar se llama con **`@me`**. Con su voz: «el avatar dice: "…"» + «con su propia voz, en español latino» (acento neutro o el del alumno). No describas el timbre.
 - Prompts **en español, ligeros y por lineamientos**. Un prompt largo y rígido empeora el resultado, sobre todo con avatar.
 - **Dinámico siempre**: cambios de ángulo, cámara en mano o selfie. Un primer plano fijo se nota falso.
 - **La IA no pone texto ni música**: solo sonido ambiente. Subtítulos, precios, logos y música van en la edición.
 
-Para elegir versión: **1.1** si el alumno quiere más cantidad hoy (4 videos) y le basta con clips de hasta 10 s; **1.2** si quiere más calidad, rostro más estable o clips de hasta 15 s. Después del 5 de diciembre de 2026, solo 1.2.
+Por defecto, **1.2**: rostro más estable, mejor sincronía labial y clips de hasta 15 s (10 s sin plan de Google AI). Para tener más clips en un día, el alumno puede repartir las tomas en dos días.
 
 ## Flujo con el alumno (una pregunta por mensaje)
 | # | Paso | Puerta para seguir |
@@ -128,4 +128,4 @@ Luego: «Listo. Ahora escribe *Edita mis clips* y pasamos a la edición». Sigue
 - Nunca pidas contraseñas ni datos de pago; el alumno inicia sesión él mismo en Flow.
 
 ## Registro de aprendizaje
-Cada vez que el alumno prueba: versión (1.1 o 1.2), plan (gratis o pago), duración, prompt, resultado y qué cambiar. Guarda lo que funcionó en `Mi estilo/Reglas-de-estilo.md` para sus próximos videos.
+Cada vez que el alumno prueba: versión de Omni Flash, plan (gratis o pago), duración, prompt, resultado y qué cambiar. Guarda lo que funcionó en `Mi estilo/Reglas-de-estilo.md` para sus próximos videos.

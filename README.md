@@ -1,6 +1,6 @@
 # Fábrica de Video 🎬
 
-**De cero a un reel profesional, gratis, con tu marca y tu avatar.** Un paquete de 8 skills para Claude Code creado por **Hugo López · El Marketero del Pueblo** para emprendedores de cualquier nicho.
+**De cero a un reel profesional, gratis, con tu marca y tu avatar. Tú cuentas tu negocio y apruebas; los agentes hacen el resto.** Un paquete de 8 skills para Claude Code creado por **Hugo López · El Marketero del Pueblo** para emprendedores de cualquier nicho.
 
 1. **Clips gratis**: grábate o genera tus clips con tu avatar (tu rostro y tu voz) en **Omni Flash de Google Flow**. La Fábrica te da el plan de tomas y los prompts listos para tu negocio.
 2. **Edición profesional**: subtítulos, gráficos, zooms, música y audio a −14 LUFS, todo hecho por Claude.
@@ -18,10 +18,10 @@ No necesitas saber programar: el asistente instala lo que falte y te guía un pa
 ## Qué trae
 | Skill | Para qué |
 |---|---|
-| `fabrica-de-video` | El director del proceso |
+| `fabrica-de-video` | El director: entiende tu negocio, te guía en 4 misiones cortas y reparte el trabajo a los agentes |
 | `omni-flash-prompts` | Clips gratis con tu avatar en Google Flow, para 11 nichos |
 | `fv-diagnostico` | Revisa tu equipo e instala lo que falte |
-| `fv-marca` | Tu estilo: logo, colores, tipografía, cierre |
+| `fv-marca` | Marca exprés (2 preguntas) y tu estilo completo: logo, colores, tipografía, cierre |
 | `fv-medios` | Une clips, quita silencios, transcribe |
 | `fv-sonido` | Voz limpia, efectos, música, mezcla |
 | `fv-editor` | Del plan aprobado al video |

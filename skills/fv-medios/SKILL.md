@@ -19,12 +19,12 @@ Pregunta (con opciones) lo que no sea obvio: **cuál archivo es la voz principal
 
 ## 3. Elegir la ruta
 ### A) Un solo video con su audio
-Opcional, quitar silencios (pausas largas): 
+Quitar pausas (por defecto corta silencios de 0,3 s o más y deja 0,08 s de respiro; suele ahorrar ≈ 10 % y da ritmo). **Transcribe el video ya cortado**, porque los tiempos cambian:
 ```bash
-python "<SKILLS>/fv-medios/scripts/quitar_silencios.py" Tomas/video.mp4 --salida trabajo/montaje.json --destino assets/base.mp4 --min 0.45
+python "<SKILLS>/fv-medios/scripts/quitar_silencios.py" Tomas/video.mp4 --salida trabajo/montaje.json --destino assets/base.mp4
 python "<SKILLS>/fv-medios/scripts/montar.py" trabajo/montaje.json
 ```
-Si ahorra menos del 5 %, no vale la pena: usa el video tal cual (`montar.py` con un solo segmento para dejarlo en 1080x1920 y con cola).
+Si ahorra menos del 5 %, no vale la pena: usa el video tal cual (`montar.py` con un solo segmento para dejarlo en 1080x1920). `montar.py` guarda la salida relativa a la carpeta del `montaje.json`: comprueba que quede en `assets/base.mp4`.
 
 ### B) Varios clips con audio propio
 Escribe `trabajo/montaje.json` con los clips en orden y `"audio": {"fuente": "clips", "normalizar": true}` (iguala el volumen de cada clip). `"xfade": 0.25` agrega fundidos suaves; `0` = corte directo (más dinámico para videos de ritmo rápido).
@@ -32,12 +32,12 @@ Escribe `trabajo/montaje.json` con los clips en orden y `"audio": {"fuente": "cl
 ### C) Voz real separada + clips (b-roll)
 1. **Transcribe primero la voz** (paso 4).
 2. Lee `frases.txt` y las hojas de cada clip. Propón qué clip se ve en cada tramo de la voz (por significado: el clip que ilustra lo que se dice). Muéstrale al alumno la tabla `segundo → clip` y espera su visto bueno.
-3. Escribe `montaje.json` con `"audio": {"fuente": "ruta/voz.wav"}`, la lista de segmentos (cada uno `archivo`, `ini`, `fin`) y `"cola": 1.3`. La suma de los clips debe alcanzar la duración de la voz (si falta, `montar.py` congela el último fotograma; si sobra, recorta).
+3. Escribe `montaje.json` con `"audio": {"fuente": "ruta/voz.wav"}`, la lista de segmentos (cada uno `archivo`, `ini`, `fin`) y `"cola": 0`. La suma de los clips debe alcanzar la duración de la voz (si falta, `montar.py` congela el último fotograma; si sobra, recorta).
 4. `python "<SKILLS>/fv-medios/scripts/montar.py" trabajo/montaje.json`
 
 Formato de `montaje.json` (rutas relativas a su carpeta):
 ```json
-{"salida":"assets/base.mp4","encuadre":"cubrir","audio":{"fuente":"Tomas/voz.wav"},"xfade":0,"cola":1.3,
+{"salida":"assets/base.mp4","encuadre":"cubrir","audio":{"fuente":"Tomas/voz.wav"},"xfade":0,"cola":0,
  "segmentos":[{"archivo":"Tomas/clip1.mp4","ini":0,"fin":5.2},{"archivo":"Tomas/clip2.mp4","ini":1,"fin":4}]}
 ```
 `encuadre`: `cubrir` (llena la pantalla recortando) o `contener-difuminado` (clip entero sobre fondo desenfocado).
@@ -52,9 +52,10 @@ python "<SKILLS>/fv-medios/scripts/transcribir.py" assets/voz_o_video.ext --sali
 - **Revisa la transcripción y pregunta** lo dudoso (cifras, siglas, nombres). Si una palabra sale mal, corrígela en `words.json` y conserva los tiempos.
 
 ## 5. Antes de pasar al editor
-- `assets/base.mp4` existe, es 1080x1920, 30 fps, y dura la voz + cola.
+- `assets/base.mp4` existe, es 1080x1920, 30 fps, y dura lo que la voz (más la cola, si la hay).
 - `words.json` revisado.
 - Anota la duración total: es `duracion` del plan.
+- **Cola**: por defecto `0`, el video termina con la voz y el llamado a la acción entra sobre las últimas palabras. Usa `"cola": 3` solo si el alumno no dijo ningún cierre y hay que agregar uno.
 
 ## Errores típicos
 - *Clip girado*: ffmpeg lo endereza solo; si no, revisar `rotacion` en `medios.json`.
