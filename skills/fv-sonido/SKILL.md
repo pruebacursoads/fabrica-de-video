@@ -5,7 +5,7 @@ description: Audio profesional con la voz REAL del emprendedor. Limpia la voz (r
 
 # Sonido
 
-`<SKILLS>` = `%USERPROFILE%\.claude\skills` (Windows) o `~/.claude/skills` (Mac/Linux). **La voz es la del alumno: no se reemplaza ni se imita con IA.**
+`<SKILLS>` = `%USERPROFILE%\.claude\skills` (Windows) o `~/.claude/skills` (Mac/Linux). **En los videos donde el alumno habla, la voz es la suya: no se reemplaza ni se imita con IA.** Los videos animados traen su propia mezcla en `fv-motion`.
 
 ## 1. Limpiar la voz
 ```bash

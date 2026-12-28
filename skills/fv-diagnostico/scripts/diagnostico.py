@@ -62,11 +62,13 @@ INSTALAR = {
     "node": {"windows": "winget install OpenJS.NodeJS.LTS", "mac": "brew install node", "linux": "sudo apt install nodejs npm"},
     "python": {"windows": "winget install Python.Python.3.11", "mac": "brew install python@3.11", "linux": "sudo apt install python3 python3-pip"},
     "whisper": {"windows": "pip install openai-whisper", "mac": "pip3 install openai-whisper", "linux": "pip3 install openai-whisper"},
+    "motion": {"windows": "pip install edge-tts numpy scipy", "mac": "pip3 install edge-tts numpy scipy", "linux": "pip3 install edge-tts numpy scipy"},
     "chrome": {"windows": "winget install Google.Chrome", "mac": "brew install --cask google-chrome", "linux": "sudo apt install chromium"},
 }
 PARA = {"ffmpeg": "cortar, unir, limpiar audio y medir volumen", "node": "motor de HyperFrames (el que arma el video)",
         "python": "ejecutar los scripts de la Fábrica", "whisper": "transcribir tu voz con el segundo de cada palabra",
-        "chrome": "HyperFrames dibuja los fotogramas con Chrome y la revisión de choques también"}
+        "chrome": "HyperFrames dibuja los fotogramas con Chrome y la revisión de choques también",
+        "motion": "voz gratis, música y efectos de los videos animados (edge-tts, numpy, scipy)"}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--json", default=None); a = ap.parse_args()
@@ -84,6 +86,8 @@ def main():
     add("python", sys.version_info >= (3, 10), f"Python {platform.python_version()}")
     w = importlib.util.find_spec("whisper") is not None
     add("whisper", w, "instalado" if w else "no instalado")
+    mo = [x for x, m in (("edge-tts", "edge_tts"), ("numpy", "numpy"), ("scipy", "scipy")) if importlib.util.find_spec(m) is None]
+    add("motion", not mo, "instalado" if not mo else "falta " + ", ".join(mo))
     ch = chrome()
     add("chrome", ch, ch or "no encuentro Chrome ni Edge")
     npx = shutil.which("npx")

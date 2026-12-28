@@ -62,23 +62,24 @@ python "<SKILLS>/fv-editor/scripts/construir_pantalla_cara.py" --proyecto Reels/
 ```
 1. **Recorta, no tapes.** Si el video original trae banners, textos fijos o barras pegadas, sepáralos con ffmpeg: la pantalla en `assets/screen.mp4` y la cámara en `assets/face.mp4` (30 fps, mismo largo con `tpad` para el cierre). Recorta también lo que muestre datos personales (pestañas, menús, barra de tareas) y los bordes de color de exportaciones de apps (8–11 px).
 2. **Plan** (`plan.json`, ver `ejemplos/plan_pantalla_cara_ejemplo.json`): `gancho` (dolor al inicio), `empuje` (acercamiento lento), `pantalla_zooms` (`cx`,`cy` en coordenadas de la ventana de 1000×544; escala ≤ 1.35 para filas anchas, ≤ 1.8 para un dato), `anillos` (marcan lo que se dice, a la hora exacta de la palabra), `eventos` de la franja inferior (`texto`, `pasos`, `stats`, `sello`, `comparar`, `dato`), `cierre`, `camara_zooms`, `claves`, `correcciones` de palabras (`t`, `de`, `a`; `a: null` borra).
-   Opciones añadidas con la noticia de Omni Flash: `capturas` (imágenes del alumno que se muestran dentro de la ventana de pantalla, ya recortadas a 1000×544, con sus propios `anillos`), `pasos` con `icono_pasos` (`cross` tacha, `check` confirma), `gancho.pildora2` (segunda promesa), `cierre.zona: "franja"` (el cierre ocupa solo la franja inferior y **no hay cola congelada**: el video termina cuando termina la voz) y `camara_cortes` (tiempos de los cortes; la cámara alterna 1.0 y 1.1 en cada uno para disimularlos).
+   Opciones útiles para noticias y tutoriales: `capturas` (imágenes del alumno que se muestran dentro de la ventana de pantalla, ya recortadas a 1000×544, con sus propios `anillos`), `pasos` con `icono_pasos` (`cross` tacha, `check` confirma), `gancho.pildora2` (segunda promesa), `cierre.zona: "franja"` (el cierre ocupa solo la franja inferior y **no hay cola congelada**: el video termina cuando termina la voz) y `camara_cortes` (tiempos de los cortes; la cámara alterna 1.0 y 1.1 en cada uno para disimularlos).
 3. **Mide antes de anillar.** La pantalla se desplaza: extrae fotogramas cada 2 s (`fps=0.5,tile`) y anota en qué intervalos el contenido está quieto; ubica anillos y zooms solo en esos intervalos.
 4. Misma revisión de `fv-calidad`. Lee `LECCIONES.md` antes de empezar.
 
-## Video de avatar armado con varias tomas (v1.3)
-Cuando el material son **5-6 tomas generadas** (avatar y tomas de detalle) del mismo lugar:
-1. **Orden por el guion, no por el nombre del archivo**; une con cortes secos, cada 1,5-3 s de plano visible. La voz del avatar sigue por encima de las tomas de detalle (corte tipo J/L): el avatar habla mientras se ve el producto.
-2. **Recorta 0,3-0,5 s** al inicio de cada toma (la voz arranca con la primera sílaba) y la cola muda al final.
-3. **Punch-in 105-115 %** en algunos cortes y alterna escalas para disimular costuras; nunca pases de 1.2.
-4. **Continuidad en la edición:** mismo gradiente de color en todas las tomas (iguala brillo y tono), **sonido ambiente continuo** debajo de todo y música baja que une los cortes.
-5. **Tapa o recorta lo que la IA inventó** (etiquetas con letras en prendas, carteles, objetos filosos); si no se puede, repite la toma.
-6. Datos que no se dicen (precio, tallas, colores, ubicación) van como tarjetas animadas; la **ubicación del negocio y la llamada a la acción** siempre aparecen en el cierre.
-7. Si una toma repite el encuadre de la anterior, pídele al alumno otra toma o corta antes: el ojo detecta el plano repetido.
+## Videos reales + clips con IA + fotos
+Cuando el alumno entrega material mezclado (tomas grabadas, clips que hizo con IA, fotos de sus productos):
+1. **Orden por el guion, no por el nombre del archivo**; cortes secos, un plano nuevo cada 1,5-3 s. La voz sigue por encima de las tomas de detalle: se escucha a la persona mientras se ve el producto.
+2. **Recorta 0,3-0,5 s** al inicio de cada toma y la cola muda al final.
+3. **Punch-in 105-115 %** en algunos cortes para disimular costuras; nunca pases de 1.2.
+4. **Que todo parezca del mismo video:** mismo brillo y tono, sonido ambiente continuo debajo y música baja que una los cortes.
+5. **Revisa los clips hechos con IA**: manos, letras inventadas, objetos raros. Tapa, recorta o pide otra toma.
+6. **Las fotos** entran por `fv-medios` (`montar.py`) con movimiento suave, 2 a 3,5 s cada una.
+7. Precio, tallas, colores y ubicación que no se dicen van como tarjetas animadas; la **llamada a la acción** siempre aparece en el cierre.
+8. Una animación hecha con `fv-motion` puede entrar como un clip más.
 
 ## Cambios del alumno
 Cada nota ("en 0:12 el texto tapa") se traduce en un cambio de `plan.json` o de `estilo.json`; reconstruye solo eso. Si pide algo que el motor no hace (otro tipo de gráfico, otra composición), dilo claro y ofrece la alternativa más cercana.
 
 ## Límites que debes decir
-- Hay dos composiciones: **persona a pantalla completa** (`construir.py`) y **pantalla arriba + tú abajo** (`construir_pantalla_cara.py`). Otras (cámara pequeña en una esquina, varias personas, horizontal) requieren trabajo a medida: dilo antes de prometerlas.
+- Hay dos composiciones: **persona a pantalla completa** (`construir.py`) y **pantalla arriba + tú abajo** (`construir_pantalla_cara.py`). Otras (cámara pequeña en una esquina, varias personas, horizontal) requieren trabajo a medida: dilo antes de prometerlas. Los videos **animados sin cámara** los hace `fv-motion`.
 - Los zooms nunca pasan de 1.2.

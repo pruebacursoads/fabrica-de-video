@@ -1,0 +1,11 @@
+{
+  "titulo": "Una sonrisa sin sarro",
+  "voz": "es-PE-CamilaNeural",
+  "musica": "calma",
+  "colores": {"acento": "#7DF3E1", "tinta": "#0B2B4A", "boton": "#0B7BE5"},
+  "escenas": [
+    {"decir": "¿Te cepillas todos los días y aún ves manchas?", "tono": "gancho", "objeto": "diente", "accion": "entra", "golpe": "manchas", "manchas": true, "titular": "¿SARRO?"},
+    {"decir": "El sarro no sale con el cepillo de casa: lo retira una limpieza profesional.", "tono": "normal", "objeto": "diente", "accion": "limpia", "golpe": "profesional", "etiquetas": [{"texto": "Limpieza profesional", "en": "limpieza"}]},
+    {"decir": "Reserva tu cita por WhatsApp{Guátsap} y sonríe con confianza.", "tono": "llamado", "objeto": "corazon", "accion": "lluvia", "lluvia": "estrella", "golpe": "cita", "boton": "Reserva tu cita"}
+  ]
+}

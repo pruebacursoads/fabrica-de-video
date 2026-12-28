@@ -1,0 +1,12 @@
+{
+  "titulo": "No es el calor, es tu polo",
+  "voz": "es-PE-CamilaNeural",
+  "musica": "alegre",
+  "escenas": [
+    {"decir": "¿Sudas apenas sales a la calle?", "tono": "gancho", "accion": "camina", "color": "#6B7280", "termica": true, "sudor": true, "golpe": "sales"},
+    {"decir": "Muchas veces no es el calor, ¡es tu polo!{pólo}", "tono": "sorpresa", "objeto": "polo", "color": "#2B2F3A", "accion": "cae", "golpe": "polo", "titular": "DA CALOR"},
+    {"decir": "El algodón deja pasar el aire entre sus fibras.", "tono": "alegre", "objeto": "tela", "accion": "gira", "golpe": "aire", "titular": "RESPIRA"},
+    {"decir": "Elige el tuyo en tres colores frescos.", "tono": "alegre", "objetos": [{"objeto": "polo", "color": "#FF6B4A"}, {"objeto": "polo", "color": "#19C3E6"}, {"objeto": "polo", "color": "#FFFFFF"}], "accion": "fila", "golpe": "colores"},
+    {"decir": "Escríbenos por WhatsApp{Guátsap} y separa tu talla.", "tono": "llamado", "objeto": "bolsa", "accion": "entra", "golpe": "separa", "boton": "Separa tu talla"}
+  ]
+}

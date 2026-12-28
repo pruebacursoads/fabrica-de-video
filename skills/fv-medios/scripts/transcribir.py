@@ -32,7 +32,7 @@ def main():
     for s in r["segments"]:
         for w in s["words"]:
             t = w["word"].strip()
-            if t.startswith(".") and palabras: palabras[-1]["w"] += t; palabras[-1]["e"] = round(w["end"], 2)   # flow .google .com -> flow.google.com
+            if t.startswith(".") and palabras: palabras[-1]["w"] += t; palabras[-1]["e"] = round(w["end"], 2)   # tienda .com .pe -> tienda.com.pe
             else: palabras.append({"w": t, "s": round(w["start"], 2), "e": round(w["end"], 2)})
     os.makedirs(a.salida, exist_ok=True)
     json.dump(palabras, open(os.path.join(a.salida, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)

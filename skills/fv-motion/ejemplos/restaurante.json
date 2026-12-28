@@ -1,0 +1,12 @@
+{
+  "titulo": "Mira lo que lleva",
+  "voz": "es-PE-AlexNeural",
+  "musica": "energia",
+  "colores": {"acento": "#FFD23F", "tinta": "#160E38", "boton": "#12A150"},
+  "escenas": [
+    {"decir": "¿Por qué una hamburguesa casera sabe mejor?", "tono": "gancho", "objeto": "hamburguesa", "accion": "entra", "golpe": "casera", "titular": "MÁS SABOR"},
+    {"decir": "Porque aquí ves cada capa: pan recién horneado, queso derretido y carne jugosa.", "tono": "alegre", "objeto": "hamburguesa", "accion": "abre", "golpe": "capa", "etiquetas": [{"texto": "Pan del día", "en": "pan"}, {"texto": "Queso derretido", "en": "queso"}, {"texto": "Carne jugosa", "en": "carne"}]},
+    {"decir": "Todo se prepara cuando tú lo pides, no antes.", "tono": "normal", "objetos": ["celular", "hamburguesa"], "accion": "compara", "golpe": "pides", "etiquetas": ["Tú pides", "Nosotros cocinamos"]},
+    {"decir": "Pide la tuya por WhatsApp{Guátsap} y pruébala hoy.", "tono": "llamado", "objeto": "hamburguesa", "accion": "cae", "golpe": "tuya", "boton": "Pide por WhatsApp", "boton_en": "WhatsApp", "nota": "y pruébala hoy"}
+  ]
+}

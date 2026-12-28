@@ -8,8 +8,9 @@
      "audio": {"fuente": "clips" | "ruta/a/voz.wav" | null, "normalizar": true},
      "xfade": 0.0,                                         # segundos de fundido entre clips (0 = corte directo)
      "cola": 0,                                            # segundos que se congela el último fotograma (0 = el video termina con la voz; ~3 solo si no hay cierre hablado)
-     "segmentos": [ {"archivo": "tomas/a.mp4", "ini": 0, "fin": 5.2}, {"archivo": "tomas/b.mp4", "ini": 1, "fin": 4} ]
+     "segmentos": [ {"archivo": "tomas/a.mp4", "ini": 0, "fin": 5.2}, {"archivo": "tomas/foto.jpg", "dura": 3}, {"archivo": "tomas/b.mp4", "ini": 1, "fin": 4} ]
    }
+   Las fotos (jpg, png, webp, bmp) entran directo: duran lo que diga "dura" (3 s si no dices nada) con un acercamiento suave; "movimiento": "acercar" | "alejar" | "quieta".
    Rutas relativas = relativas a la carpeta del JSON. Con voz separada, el video se alarga/recorta para durar lo que la voz + la cola."""
 import json, os, subprocess, sys, tempfile, shutil
 
@@ -31,12 +32,31 @@ def tiene_audio(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", p], capture_output=True, text=True)
     return bool(r.stdout.strip())
 
+def suena(p, ini, d):
+    """Falso si el tramo está en silencio total: normalizar un silencio rompe la exportación."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", f"{ini:.3f}", "-t", f"{d:.3f}", "-i", p, "-map", "0:a:0", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    m = r.split("max_volume:")[-1].split("dB")[0].strip() if "max_volume:" in r else "-inf"
+    try: return float(m) > -60
+    except ValueError: return False
+
 def filtro_video(cfg):
     W, H, fps = cfg["ancho"], cfg["alto"], cfg["fps"]
     if cfg["encuadre"] == "contener-difuminado":
         return (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:2[bg];"
                 f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={fps},setsar=1,format=yuv420p")
     return f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={fps},setsar=1,format=yuv420p"
+
+FOTOS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
+
+def filtro_foto(cfg, d, mov):
+    """Foto quieta -> plano con acercamiento suave (8 %). Se trabaja al doble de tamaño para que no tiemble."""
+    W, H, fps = cfg["ancho"], cfg["alto"], cfg["fps"]; n = max(1, round(d * fps))
+    if cfg["encuadre"] == "contener-difuminado":
+        pre = (f"split[a][b];[a]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},boxblur=48:2[bg];"
+               f"[b]scale={W * 2}:{H * 2}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+    else: pre = f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2}"
+    z = {"alejar": f"1.08-0.08*on/{n}", "quieta": "1"}.get(mov, f"1+0.08*on/{n}")
+    return pre + f",zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={fps},setsar=1,format=yuv420p"
 
 def main():
     if len(sys.argv) < 2: print(__doc__); sys.exit(2)
@@ -54,20 +74,24 @@ def main():
         for i, s in enumerate(cfg["segmentos"]):
             f = P(s["archivo"])
             if not os.path.exists(f): print(f"No existe el clip: {f}"); sys.exit(1)
-            ini = float(s.get("ini", 0)); fin = s.get("fin"); d = (float(fin) - ini) if fin is not None else dur(f) - ini
+            foto = f.lower().endswith(FOTOS)
+            ini = float(s.get("ini", 0)); fin = s.get("fin")
+            if foto: d = float(s["dura"]) if s.get("dura") else (float(fin) - ini) if fin is not None else 3.0; ini = 0.0
+            else: d = (float(fin) - ini) if fin is not None else dur(f) - ini
+            if d <= 0.05: print(f"El segmento {i + 1} ({os.path.basename(f)}) dura {d:.2f} s: revisa «ini» y «fin»."); sys.exit(1)
             out = os.path.join(tmp, f"s{i:03d}.mp4")
-            cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{ini:.3f}", "-i", f]
-            hay_a = tiene_audio(f)
+            cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{ini:.3f}", "-i", f] if not foto else ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", f]
+            hay_a = not foto and tiene_audio(f)
             if usa_clips and not hay_a: cmd += ["-f", "lavfi", "-t", f"{d:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
             cmd += ["-t", f"{d:.3f}"]
-            vf = filtro_video(cfg)
+            vf = filtro_foto(cfg, d, s.get("movimiento", "acercar")) if foto else filtro_video(cfg)
             if "[" in vf: cmd += ["-filter_complex", "[0:v]" + vf + "[v]", "-map", "[v]"]
             else: cmd += ["-vf", vf, "-map", "0:v"]
             if usa_clips:
-                cmd += ["-map", "0:a" if hay_a else "1:a", "-af", "aresample=48000,aformat=channel_layouts=stereo" + (",loudnorm=I=-16:TP=-1.5:LRA=11" if au.get("normalizar", True) else ""), "-c:a", "aac", "-b:a", "160k"]
+                cmd += ["-map", "0:a" if hay_a else "1:a", "-af", "aresample=48000,aformat=channel_layouts=stereo" + (",loudnorm=I=-16:TP=-1.5:LRA=11" if hay_a and au.get("normalizar", True) and suena(f, ini, d) else ""), "-c:a", "aac", "-b:a", "160k"]
             else: cmd += ["-an"]
             cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", out]
-            sh(cmd); temps.append((out, d)); print(f"  clip {i + 1}/{len(cfg['segmentos'])}: {os.path.basename(f)} {ini:.1f}-{ini + d:.1f} s")
+            sh(cmd); temps.append((out, d)); print(f"  {'foto' if foto else 'clip'} {i + 1}/{len(cfg['segmentos'])}: {os.path.basename(f)} {ini:.1f}-{ini + d:.1f} s")
         xf = float(cfg["xfade"])
         sin_cola = os.path.join(tmp, "unido.mp4")
         if xf <= 0 or len(temps) == 1:

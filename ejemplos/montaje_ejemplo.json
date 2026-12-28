@@ -1,12 +1,30 @@
 {
-  "salida": "assets/base.mp4",
-  "encuadre": "cubrir",
-  "audio": {"fuente": "Tomas/voz.wav"},
-  "xfade": 0,
-  "cola": 0,
-  "segmentos": [
-    {"archivo": "Tomas/clip1.mp4", "ini": 0, "fin": 5.2},
-    {"archivo": "Tomas/clip2.mp4", "ini": 1.0, "fin": 4.0},
-    {"archivo": "Tomas/clip3_horizontal.mp4", "ini": 0, "fin": 6.0}
-  ]
+ "salida": "assets/base.mp4",
+ "encuadre": "cubrir",
+ "audio": {
+  "fuente": "Tomas/voz.wav"
+ },
+ "xfade": 0,
+ "cola": 0,
+ "segmentos": [
+  {
+   "archivo": "Tomas/clip1.mp4",
+   "ini": 0,
+   "fin": 5.2
+  },
+  {
+   "archivo": "Tomas/foto_producto.jpg",
+   "dura": 3
+  },
+  {
+   "archivo": "Tomas/clip2.mp4",
+   "ini": 1.0,
+   "fin": 4.0
+  },
+  {
+   "archivo": "Tomas/clip3_horizontal.mp4",
+   "ini": 0,
+   "fin": 6.0
+  }
+ ]
 }

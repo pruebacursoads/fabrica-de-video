@@ -1,6 +1,6 @@
 ---
 name: fv-medios
-description: Recibe y prepara los materiales del emprendedor. Analiza los archivos que entrega (un video con audio, varios clips, o clips más la voz real por separado), los une de forma profesional en 1080x1920 a 30 fps igualando formato y volumen, monta los clips sobre la voz real, quita silencios y transcribe con el segundo de cada palabra. Úsala cuando el alumno comparta videos, clips, audios o diga "te paso mis tomas".
+description: Recibe y prepara los materiales del emprendedor. Analiza los archivos que entrega (un video con audio, varios clips, fotos, o clips más la voz por separado), los une de forma profesional en 1080x1920 a 30 fps igualando formato y volumen, monta los clips sobre la voz real, quita silencios y transcribe con el segundo de cada palabra. Úsala cuando el alumno comparta videos, clips, fotos, audios o diga "te paso mis tomas".
 ---
 
 # Medios: analizar, unir y transcribir
@@ -40,6 +40,9 @@ Formato de `montaje.json` (rutas relativas a su carpeta):
 {"salida":"assets/base.mp4","encuadre":"cubrir","audio":{"fuente":"Tomas/voz.wav"},"xfade":0,"cola":0,
  "segmentos":[{"archivo":"Tomas/clip1.mp4","ini":0,"fin":5.2},{"archivo":"Tomas/clip2.mp4","ini":1,"fin":4}]}
 ```
+**Fotos dentro del video**: van en la misma lista, en el lugar que les toca: `{"archivo":"Tomas/foto.jpg","dura":3}`. Entran con un acercamiento suave; `"movimiento":"alejar"` o `"quieta"` lo cambian. Alterna acercar y alejar si hay varias seguidas y usa 2 a 3,5 s por foto. Si quedan bajo una voz separada, súmalas a la duración. Foto horizontal o con texto en los bordes → `contener-difuminado`.
+Se pueden **mezclar videos reales, clips hechos con IA y fotos** en el mismo montaje: el script iguala tamaño, fotogramas y volumen.
+
 `encuadre`: `cubrir` (llena la pantalla recortando) o `contener-difuminado` (clip entero sobre fondo desenfocado).
 
 ## 4. Transcribir
@@ -47,7 +50,7 @@ Formato de `montaje.json` (rutas relativas a su carpeta):
 python "<SKILLS>/fv-medios/scripts/transcribir.py" assets/voz_o_video.ext --salida . --idioma es --prompt "marca, siglas, nombres propios, términos del negocio"
 ```
 - `--modelo auto` (por defecto) elige según la memoria: `base` (<8 GB), `small` (<12 GB), `medium` (más). `medium` corrige mucho más pero necesita ~4 GB libres y tarda.
-- El **prompt con el vocabulario** del alumno mejora siglas y nombres (ej. "RUC 10, RUC 20, TikTok, Google Flow").
+- El **prompt con el vocabulario** del alumno mejora siglas y nombres (ej. "RUC 10, RUC 20, TikTok, delivery, Yape").
 - Entrega `words.json` (para los subtítulos), `transcripcion.txt` y `frases.txt`.
 - **Revisa la transcripción y pregunta** lo dudoso (cifras, siglas, nombres). Si una palabra sale mal, corrígela en `words.json` y conserva los tiempos.
 

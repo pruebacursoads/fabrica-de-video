@@ -8,11 +8,11 @@ No necesitas saber de PowerShell ni de comandos. Descomprime el ZIP, abre **Clau
 Eres mi asistente de instalación para la Fábrica de Video. Yo no sé de programación ni de terminal: explícame todo en palabras simples y no me pidas escribir comandos, ejecútalos tú.
 
 1. Esta carpeta es el paquete descomprimido de la Fábrica de Video (tiene LEEME.md y una carpeta skills). Léela.
-2. Audita mi computadora: sistema operativo, memoria RAM, disco libre y conexión a internet. Revisa si tengo ffmpeg, Node.js 20 o superior, Python 3.10 o superior, Whisper (openai-whisper) y Google Chrome o Edge. Si existe skills/fv-diagnostico/scripts/diagnostico.py, úsalo.
+2. Audita mi computadora: sistema operativo, memoria RAM, disco libre y conexión a internet. Revisa si tengo ffmpeg, Node.js 20 o superior, Python 3.10 o superior, Whisper (openai-whisper), edge-tts, numpy y scipy (para los videos animados) y Google Chrome o Edge. Si existe skills/fv-diagnostico/scripts/diagnostico.py, úsalo.
 3. Muéstrame una tabla: qué tengo, qué falta y para qué sirve cada cosa.
-4. Pídeme permiso y luego instala SOLO lo que falte, con instaladores oficiales (winget en Windows, brew en Mac, pip para Whisper). Un comando a la vez y dime cuál ejecutas. No pidas ni uses contraseñas ni descargues de sitios desconocidos. Si necesito cerrar y abrir el programa después de instalar algo, dímelo claro.
-5. Instala las skills de la Fábrica copiando la carpeta skills a la ubicación de skills de esta herramienta (en Claude Code: la carpeta .claude/skills de mi usuario). Si ya existe una versión, haz respaldo fuera de esa carpeta antes de reemplazar. Si tu herramienta no usa skills, déjalas donde están y léelas como instrucciones.
-6. Verifica todo: versiones de ffmpeg, Node y Python, el comando "npx --yes hyperframes doctor" (ignora lo opcional: whisper-cpp, Kokoro, MusicGen y Docker) y que las 8 skills aparezcan.
+4. Pídeme permiso y luego instala SOLO lo que falte, con instaladores oficiales (winget en Windows, brew en Mac, pip para Whisper, edge-tts, numpy y scipy). Un comando a la vez y dime cuál ejecutas. No pidas ni uses contraseñas ni descargues de sitios desconocidos. Si necesito cerrar y abrir el programa después de instalar algo, dímelo claro.
+5. Instala las skills de la Fábrica copiando la carpeta skills a la ubicación de skills de esta herramienta (en Claude Code: la carpeta .claude/skills de mi usuario). Si ya existe una versión de esas mismas skills, haz respaldo fuera de esa carpeta antes de reemplazar; no toques mis otras skills. Si tu herramienta no usa skills, déjalas donde están y léelas como instrucciones.
+6. Verifica todo: versiones de ffmpeg, Node y Python, el comando "npx --yes hyperframes doctor" (ignora lo opcional: whisper-cpp, Kokoro, MusicGen y Docker) y que las 8 skills aparezcan (fabrica-de-video, fv-diagnostico, fv-marca, fv-medios, fv-sonido, fv-editor, fv-motion y fv-calidad).
 7. Termina con un resumen: qué instalaste, qué falló y cuál es mi siguiente paso.
 ```
 
